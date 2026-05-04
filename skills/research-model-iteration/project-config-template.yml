@@ -1,0 +1,44 @@
+# project.yml — copy this file to <project-root>/.claude/project.yml and fill values.
+# The research-model-iteration skill reads it at activation and refuses to run without it.
+
+model:
+  prefix:            M                             # id stem (e.g. M, HR, EXP)
+  width:             5                             # digits after prefix, e.g. 5 → M00031
+  current_frontier:  ""                            # optional pin; leave empty to auto-pick from registry
+  frontier_rule:     max_registered                # "max_registered" | "explicit"
+
+registries:
+  model_registry:      src/models/model_registry.csv
+  config_registry:     src/config/config_registry.csv
+  experiment_registry: results/experiment_registry.csv
+
+paths:
+  models_dir:       src/models/
+  configs_dir:      src/config/
+  results_dir:      results/
+  docs_core:        []                             # e.g. [todo.md, AGENTS.md, docs/milp_strengthening.md]
+
+commands:
+  # Shell command that launches one batch. The skill substitutes {{model_id}} and {{comment}}.
+  launch: |
+    python3 main.py {{model_id}} --non-interactive --comment "{{comment}}"
+  tmux_session_name: "{{model_id}}"
+  driver_log:        "results/_{{model_id}}_driver.log"
+
+monitor:
+  # Alternation patterns for the Monitor tool grep -E filter.
+  phase_markers:   "^Phase [0-9]|^DAH-VND-v2 complete|^Polish seed|Experiment Suite Complete"
+  error_markers:   "Traceback|Killed|OOM|FAILED"
+
+report:
+  # Baselines the report template compares each new run against.
+  baselines:
+    - name:           MILP
+      path_glob:      "results/E00001/"
+      model_name_col: milp_stochastic_reloc
+  rpd_target:     2.0                              # percent. |RPD| <= this counts as pass.
+
+guardrails:
+  live_experiment_check:        true
+  three_signal_stop_check:      true
+  registry_lookup_before_asking: true

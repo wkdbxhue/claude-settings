@@ -1,0 +1,28 @@
+# Credentials and auth
+.credentials.json
+mcp-needs-auth-cache.json
+settings.json
+
+# Session and history
+history.jsonl
+session-env/
+sessions/
+shell-snapshots/
+
+# Cache and telemetry
+cache/
+telemetry/
+debug/
+paste-cache/
+
+# Project-specific state
+projects/
+file-history/
+tasks/
+backups/
+
+# Python bytecode
+skills/model-context-harness/scripts/__pycache__/
+
+# Internal
+.git/
