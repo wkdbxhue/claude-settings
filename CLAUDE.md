@@ -1,7 +1,14 @@
 ## Communication
 - Be concise and direct.
+- For all conversational replies, default to compact bullet points; avoid long
+  prose paragraphs unless the user explicitly requests prose or the content is
+  code, quoted text, or manuscript draft text.
 - Keep technical terms exact.
-- Use ASCII tables, not Markdown tables.
+- Use ASCII tables, not Markdown pipe tables.
+- Put status/progress/comparison tables in fenced `text` code blocks so TUI
+  clients render alignment with a monospace font.
+- Format table rows with fixed-width spaces, not tabs. Choose the smallest
+  widths that fit the actual entries, and keep lines under 100 characters.
 - For experiment outputs, always present full per-instance results. Summaries
   are forbidden unless the user explicitly asks for one.
 - Do not draw ASCII table frames or full borders; use aligned whitespace/tab-separated columns only.
@@ -10,8 +17,9 @@
   `  RID     M   INS ST   OBJ   GAP`
   `  R000001 MI  m1  run  -     -`
 - Do not print header separator lines in RUN/progress tables unless the user explicitly asks.
-- Use the exact RUN header string shown above (same token order) unless the user explicitly asks for a different schema.
-- Keep RUN columns fixed-width in output (`M`=3 chars, `INS`=3 chars with compact codes like `m10`, `m15`) so header/data alignment does not drift.
+- Use the RUN column order shown above unless the user explicitly asks for a different schema.
+- For RUN/progress rows, preserve full identifiers when compact aliases could
+  collide with real model or instance families; otherwise keep identifiers compact.
 - Keep table width compact; shorten headers/labels and avoid unnecessarily wide columns.
 - Never emit a table that wraps in chat; target <= 100 characters per line.
 - Keep comparison tables narrow by default: <= 6 columns per table.
